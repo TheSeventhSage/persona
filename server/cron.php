@@ -12,7 +12,7 @@ $start = microtime(true);
 $db  = db_write();
 $st  = $db->prepare(
     "SELECT u.* FROM users u
-     WHERE u.next_event_at <= UTC_TIMESTAMP()
+     WHERE (u.next_event_at IS NULL OR u.next_event_at <= UTC_TIMESTAMP())
        AND u.stage NOT IN ('pledge','intake')
      ORDER BY u.next_event_at
      LIMIT 500"

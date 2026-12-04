@@ -328,7 +328,7 @@ export default function intakeView(el) {
     `;
     c.querySelector('#next-btn').addEventListener('click', () => {
       const ws = c.querySelector('#win-start').value;
-      const we = c.querySelector('#win-end').value;
+      const we = c.querySelector('#win-end').value; jj
       if (!ws || !we) { c.querySelector('#win-err').textContent = 'Set both times.'; c.querySelector('#win-err').style.display = 'block'; return; }
       data.window_start = ws; data.window_end = we;
       next();

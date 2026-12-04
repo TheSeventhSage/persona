@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>PERSONA · Become who you say you are</title>
+  <meta name="description" content="Most habit apps take your word. PERSONA checks it. Promise in the morning, prove it at night, and grow on what your record shows." />
+  <meta name="theme-color" content="#020309" />
+  <meta property="og:title" content="PERSONA · Become who you say you are" />
+  <meta property="og:description" content="Accountability for the gap between who you say you are and who you actually are." />
+  <meta property="og:image" content="/icons/icon-512.png" />
+  <link rel="icon" href="/icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #020309;
+      --surface: #060919;
+      --line: rgba(79, 107, 255, .16);
+      --ink: #fff;
+      --muted: #9a9cab;
+      --accent: #4f6bff;
+      --btn: #1a31cc;
+      --good: #5fe0a8;
+      --warn: #f5a524;
+      --wrap: 1160px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Sora", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 17px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    main { overflow-x: clip; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--wrap), 100% - 40px); margin-inline: auto; }
+
+    body::before {
+      content: "";
+      position: fixed; inset: 0; z-index: -2;
+      background-image:
+        linear-gradient(rgba(79,107,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79,107,255,.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 0 26px;
+      border-radius: 999px; font-weight: 600; font-size: 16px;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .btn--primary {
+      background: var(--btn); color: #fff;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.08) inset, 0 10px 40px -10px rgba(79,107,255,.7);
+    }
+    .btn--primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(255,255,255,.12) inset, 0 16px 50px -10px rgba(79,107,255,.9); }
+    .btn--ghost { color: var(--ink); border: 1px solid var(--line); }
+    .btn--ghost:hover { border-color: rgba(79,107,255,.5); background: rgba(79,107,255,.06); }
+    .btn svg { width: 18px; height: 18px; }
+
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(16px) saturate(140%);
+      -webkit-backdrop-filter: blur(16px) saturate(140%);
+      background: rgba(2,3,9,.6);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s ease;
+    }
+    .nav.scrolled { border-bottom-color: var(--line); }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: .2em; font-size: 15px; }
+    .logo img { width: 34px; height: 34px; border-radius: 10px; }
+    .nav-links { display: none; gap: 36px; font-size: 15px; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    .nav .btn { min-height: 44px; padding: 0 20px; font-size: 15px; }
+
+    .hero { position: relative; padding: 56px 0 40px; }
+    .hero .wrap { display: grid; gap: 56px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 14px 7px 8px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(79,107,255,.06);
+      font-size: 14px; color: #c9cdf5; margin-bottom: 28px;
+    }
+    .badge b { background: var(--accent); color: #fff; font-weight: 600; font-size: 12px; padding: 3px 9px; border-radius: 999px; }
+    h1 {
+      font-size: clamp(40px, 7.2vw, 76px);
+      line-height: 1.02; letter-spacing: -.035em; font-weight: 700;
+      max-width: 14ch;
+    }
+    .grad {
+      background: linear-gradient(100deg, #fff 0%, #9fb0ff 45%, var(--accent) 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .lead { margin-top: 24px; font-size: clamp(17px, 1.6vw, 20px); color: var(--muted); max-width: 40ch; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+    .fine { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+    .stage { position: relative; display: grid; place-items: center; min-height: 560px; }
+    .arches { position: absolute; inset: -40px -80px -60px; width: calc(100% + 160px); height: calc(100% + 100px); z-index: -1; }
+    .arches path { fill: none; stroke: rgba(79,107,255,.22); stroke-width: 1; }
+    .arches .draw { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 1400; stroke-dashoffset: 1400; animation: draw 2.4s .3s cubic-bezier(.6,0,.2,1) forwards; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    .glow {
+      position: absolute; width: 520px; height: 520px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(79,107,255,.35), transparent 65%);
+      filter: blur(30px); z-index: -1; top: 10%;
+    }
+    .phone {
+      width: 290px; aspect-ratio: 640 / 1385;
+      border-radius: 46px; padding: 9px;
+      background: linear-gradient(160deg, #2a3150, #0b0f22 40%, #1a2040);
+      box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 40px 100px -20px rgba(0,0,0,.9), 0 0 80px -20px rgba(79,107,255,.45);
+    }
+    .phone img { width: 100%; height: 100%; object-fit: cover; border-radius: 38px; }
+    .chip {
+      position: absolute; display: flex; align-items: center; gap: 12px;
+      padding: 12px 16px; border-radius: 16px;
+      background: rgba(6,9,25,.82); border: 1px solid var(--line);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      font-size: 14px; box-shadow: 0 20px 40px -15px rgba(0,0,0,.8);
+      animation: float 6s ease-in-out infinite;
+    }
+    .chip small { display: block; color: var(--muted); font-size: 12px; }
+    .chip .dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; flex: none; }
+    .chip--a { left: max(-6px, calc(50% - 310px)); top: 70%; }
+    .chip--b { right: max(-6px, calc(50% - 310px)); top: 20%; animation-delay: -3s; }
+    @keyframes float { 50% { transform: translateY(-10px); } }
+
+    section { padding: 96px 0; position: relative; }
+    .kicker { color: var(--accent); font-weight: 600; font-size: 15px; margin-bottom: 14px; }
+    h2 { font-size: clamp(32px, 4.6vw, 52px); line-height: 1.08; letter-spacing: -.03em; font-weight: 700; max-width: 18ch; }
+    .sub { margin-top: 18px; color: var(--muted); font-size: 18px; max-width: 46ch; }
+
+    .gap-grid { display: grid; gap: 1px; margin-top: 56px; background: var(--line); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; }
+    .gap-cell { background: var(--bg); padding: 36px 32px; }
+    .gap-cell span { display: block; color: var(--muted); font-size: 15px; margin-bottom: 10px; }
+    .gap-cell strong { font-size: clamp(40px, 5vw, 60px); letter-spacing: -.03em; line-height: 1; font-weight: 700; }
+    .gap-cell p { margin-top: 12px; color: var(--muted); font-size: 15px; }
+    .gap-cell--hot strong { color: var(--accent); }
+
+    .steps { display: grid; gap: 56px; align-items: center; margin-top: 64px; }
+    .step-list { display: grid; gap: 8px; }
+    .step {
+      display: grid; grid-template-columns: 52px 1fr; gap: 20px;
+      padding: 24px; border-radius: 20px;
+      border: 1px solid transparent; transition: border-color .3s, background .3s;
+      cursor: pointer;
+    }
+    .step.on { border-color: var(--line); background: linear-gradient(135deg, rgba(79,107,255,.09), rgba(79,107,255,.01)); }
+    .step i {
+      width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
+      font-style: normal; font-weight: 700; font-size: 18px;
+      background: rgba(79,107,255,.1); color: var(--accent); border: 1px solid var(--line);
+      transition: background .3s, color .3s;
+    }
+    .step.on i { background: var(--btn); color: #fff; }
+    .step h3 { font-size: 21px; letter-spacing: -.01em; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: 16px; }
+    .step-shot { display: grid; place-items: center; position: relative; }
+    .step-shot .phone { width: 280px; }
+    .step-shot img { transition: opacity .35s ease; }
+
+    .path { margin-top: 64px; display: grid; gap: 0; position: relative; }
+    .node { display: grid; grid-template-columns: 56px 1fr; gap: 20px; padding-bottom: 36px; position: relative; }
+    .node::before { content: ""; position: absolute; left: 27px; top: 56px; bottom: 0; width: 2px; background: linear-gradient(var(--accent), rgba(79,107,255,.15)); }
+    .node:last-child::before { display: none; }
+    .node .arch {
+      width: 56px; height: 56px; display: grid; place-items: end center; padding-bottom: 11px;
+      border: 2px solid var(--accent); border-bottom: none; border-radius: 28px 28px 6px 6px;
+      font-weight: 700; font-size: 15px; color: var(--accent); background: var(--bg);
+    }
+    .node:last-child .arch { background: var(--btn); border-color: var(--btn); color: #fff; box-shadow: 0 0 40px -6px rgba(79,107,255,.8); }
+    .node small { color: var(--accent); font-weight: 600; font-size: 14px; }
+    .node h3 { font-size: 22px; letter-spacing: -.01em; margin: 2px 0 6px; }
+    .node p { color: var(--muted); font-size: 16px; max-width: 38ch; }
+
+    .feats { display: grid; gap: 1px; margin-top: 56px; background: var(--line); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .feat { background: var(--bg); padding: 36px 8px 36px 0; }
+    .feat svg { width: 28px; height: 28px; stroke: var(--accent); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 20px; }
+    .feat h3 { font-size: 19px; margin-bottom: 8px; letter-spacing: -.01em; }
+    .feat p { color: var(--muted); font-size: 16px; max-width: 34ch; }
+
+    .fan { position: relative; height: 560px; margin-top: 56px; display: flex; justify-content: center; align-items: center; }
+    .fan .phone { position: absolute; width: 240px; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+    .fan .p1 { transform: translateX(-62%) rotate(-8deg) scale(.9); opacity: .75; }
+    .fan .p3 { transform: translateX(62%) rotate(8deg) scale(.9); opacity: .75; }
+    .fan .p2 { z-index: 2; }
+    .fan:hover .p1 { transform: translateX(-78%) rotate(-10deg) scale(.9); }
+    .fan:hover .p3 { transform: translateX(78%) rotate(10deg) scale(.9); }
+
+    .final { text-align: center; padding: 120px 0 112px; overflow: hidden; }
+    .final h2 { margin-inline: auto; max-width: 16ch; }
+    .final .sub { margin-inline: auto; }
+    .final .cta-row { justify-content: center; }
+    .final .arches { inset: auto; left: 50%; bottom: -10px; width: 900px; height: 520px; transform: translateX(-50%); }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0 calc(32px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center; }
+
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
+    .reveal.in { opacity: 1; transform: none; }
+
+    @media (min-width: 720px) {
+      .gap-grid { grid-template-columns: repeat(3, 1fr); }
+      .feats { grid-template-columns: repeat(2, 1fr); }
+      .feat { padding: 40px 40px 40px 0; }
+      .feat:nth-child(2n) { padding-left: 40px; }
+      .phone { width: 310px; }
+    }
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+      .hero { padding: 88px 0 64px; }
+      .hero .wrap { grid-template-columns: 1.1fr .9fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .path { grid-template-columns: repeat(5, 1fr); gap: 24px; }
+      .node { grid-template-columns: 1fr; gap: 18px; padding-bottom: 0; }
+      .node::before { left: 56px; right: -24px; top: 27px; bottom: auto; width: auto; height: 2px; background: linear-gradient(90deg, var(--accent), rgba(79,107,255,.15)); }
+      .feats { grid-template-columns: repeat(4, 1fr); }
+      .feat, .feat:nth-child(2n) { padding: 40px 28px; }
+      .feat:first-child { padding-left: 0; }
+      .fan .phone { width: 260px; }
+    }
+    @media (max-width: 420px) {
+      .chip { font-size: 13px; padding: 10px 12px; }
+      .fan .phone { width: 200px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .reveal { opacity: 1; transform: none; }
+      .arches .draw { stroke-dashoffset: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="nav" id="nav">
+    <div class="wrap">
+      <a href="#" class="logo"><img src="/icons/icon-192.png" alt="" />PERSONA</a>
+      <nav class="nav-links">
+        <a href="#gap">Why</a>
+        <a href="#day">How it works</a>
+        <a href="#path">The path</a>
+      </nav>
+      <a href="/" class="btn btn--primary">Open the app</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <div class="badge reveal"><b>New</b> The 21-day honesty test</div>
+          <h1 class="reveal">Become who you <span class="grad">say you are.</span></h1>
+          <p class="lead reveal">Most habit apps take your word. PERSONA checks it. Promise in the morning, prove it at night, and grow on what your record shows.</p>
+          <div class="cta-row reveal">
+            <a href="/" class="btn btn--primary">Start your 21 days
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#day" class="btn btn--ghost">See how it works</a>
+          </div>
+          <p class="fine reveal">Free. Installs on any phone. Works offline.</p>
+        </div>
+
+        <div class="stage reveal">
+          <svg class="arches" viewBox="0 0 600 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+            <path d="M20 640 V330 A280 280 0 0 1 580 330 V640" />
+            <path d="M90 640 V350 A210 210 0 0 1 510 350 V640" />
+            <path class="draw" d="M160 640 V370 A140 140 0 0 1 440 370 V640" />
+          </svg>
+          <div class="glow"></div>
+          <div class="phone"><img src="img/today.webp" alt="PERSONA Today screen with one of two promises kept" /></div>
+          <div class="chip chip--a">
+            <span class="dot" style="background:rgba(95,224,168,.15);color:var(--good);">✓</span>
+            <div>Kept · 25 pages<small>More than you promised</small></div>
+          </div>
+          <div class="chip chip--b">
+            <span class="dot" style="background:rgba(79,107,255,.18);color:var(--accent);">◷</span>
+            <div>Deep work<small>Starts 8:30 PM</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gap">
+      <div class="wrap">
+        <p class="kicker reveal">The gap</p>
+        <h2 class="reveal">What you say and what you do are rarely the same.</h2>
+        <p class="sub reveal">PERSONA measures the difference, then builds your plan on the truth.</p>
+        <div class="gap-grid reveal">
+          <div class="gap-cell"><span>You say</span><strong>5 days</strong><p>a week of reading</p></div>
+          <div class="gap-cell gap-cell--hot"><span>Your record shows</span><strong>3 days</strong><p>with proof, over 21 days</p></div>
+          <div class="gap-cell"><span>Your plan starts at</span><strong>3 days</strong><p>and grows from there</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="day">
+      <div class="wrap">
+        <p class="kicker reveal">How a day works</p>
+        <h2 class="reveal">Promise. Do it. Prove it.</h2>
+        <div class="steps">
+          <div class="step-list reveal">
+            <div class="step on" data-shot="img/today.webp">
+              <i>1</i>
+              <div><h3>Promise in the morning</h3><p>Say yes, maybe or no to each habit, and pick a time.</p></div>
+            </div>
+            <div class="step" data-shot="img/check-in.webp">
+              <i>2</i>
+              <div><h3>Do it on the timer</h3><p>Timed habits run on the in-app focus timer at your chosen slot.</p></div>
+            </div>
+            <div class="step" data-shot="img/check-in.webp">
+              <i>3</i>
+              <div><h3>Prove it at night</h3><p>Log what you did with real proof. Vague proof gets flagged, not counted.</p></div>
+            </div>
+          </div>
+          <div class="step-shot reveal">
+            <div class="glow" style="width:420px;height:420px;"></div>
+            <div class="phone"><img id="step-img" src="img/today.webp" alt="PERSONA app screen" /></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="path">
+      <div class="wrap">
+        <p class="kicker reveal">The path</p>
+        <h2 class="reveal">Your dream is earned, one stage at a time.</h2>
+        <p class="sub reveal">No role model, no big plan, until your record says you are ready.</p>
+        <div class="path">
+          <div class="node reveal"><div class="arch">1</div><div><small>Days 1 to 21</small><h3>The test</h3><p>Live your real routine and log it every night.</p></div></div>
+          <div class="node reveal"><div class="arch">2</div><div><small>Day 22</small><h3>Assessment</h3><p>Said versus did, your costliest excuse, your bad-day pattern.</p></div></div>
+          <div class="node reveal"><div class="arch">3</div><div><small>If needed</small><h3>Foundation</h3><p>A short plan that steadies you before the big goals.</p></div></div>
+          <div class="node reveal"><div class="arch">4</div><div><small>Earned</small><h3>The gate</h3><p>Pick who you want to become, and see the honest price.</p></div></div>
+          <div class="node reveal"><div class="arch">5</div><div><small>Ongoing</small><h3>Main plan</h3><p>Stage by stage, at a pace your record can carry.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <p class="kicker reveal">Built different</p>
+        <h2 class="reveal">A mentor, not a judge.</h2>
+        <div class="feats reveal">
+          <div class="feat">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            <h3>Proof, checked</h3><p>Every entry is read for detail. Pages must move forward. Numbers must add up.</p>
+          </div>
+          <div class="feat">
+            <svg viewBox="0 0 24 24"><path d="M4 20V11a8 8 0 0 1 16 0v9"/><path d="M4 20h16"/></svg>
+            <h3>Honest, not harsh</h3><p>Facts first. A miss leads to a better plan, never to shame.</p>
+          </div>
+          <div class="feat">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+            <h3>Two areas, full focus</h3><p>Pick two parts of your life. Everything else waits.</p>
+          </div>
+          <div class="feat">
+            <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>
+            <h3>Persona, your mentor</h3><p>Talk through a bad week. It knows your record and suggests, you decide.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <p class="kicker reveal" style="text-align:center;">Inside the app</p>
+        <h2 class="reveal" style="text-align:center;margin-inline:auto;">Calm screens. One job each.</h2>
+        <div class="fan reveal">
+          <div class="phone p1"><img src="img/assessment.webp" alt="Assessment screen showing 81 percent kept" /></div>
+          <div class="phone p2"><img src="img/path.webp" alt="Path screen showing the journey" /></div>
+          <div class="phone p3"><img src="img/foundation.webp" alt="Foundation plan screen" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <svg class="arches" viewBox="0 0 900 520" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <path d="M60 520 V380 A390 390 0 0 1 840 380 V520" />
+        <path d="M170 520 V390 A280 280 0 0 1 730 390 V520" />
+        <path d="M280 520 V400 A170 170 0 0 1 620 400 V520" style="stroke:rgba(79,107,255,.45);" />
+      </svg>
+      <div class="wrap">
+        <h2 class="reveal">Your record starts tonight.</h2>
+        <p class="sub reveal">Twenty-one days. No guessing. Just what you did.</p>
+        <div class="cta-row reveal">
+          <a href="/" class="btn btn--primary">Start your 21 days
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <a href="#" class="logo"><img src="/icons/icon-192.png" alt="" />PERSONA</a>
+      <span>© 2026 PERSONA. The record decides.</span>
+    </div>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }), { threshold: .12 });
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = (i % 5) * 70 + 'ms';
+      io.observe(el);
+    });
+
+    const nav = document.getElementById('nav');
+    addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+    const img = document.getElementById('step-img');
+    const steps = document.querySelectorAll('.step');
+    let cur = 0, timer;
+    function show(i) {
+      cur = i;
+      steps.forEach((s, j) => s.classList.toggle('on', j === i));
+      const src = steps[i].dataset.shot;
+      if (img.getAttribute('src') !== src) {
+        img.style.opacity = 0;
+        setTimeout(() => { img.src = src; img.style.opacity = 1; }, 250);
+      }
+    }
+    function auto() { clearInterval(timer); timer = setInterval(() => show((cur + 1) % steps.length), 3800); }
+    steps.forEach((s, i) => s.addEventListener('click', () => { show(i); auto(); }));
+    auto();
+  </script>
+</body>
+</html>

@@ -128,15 +128,18 @@ function handle_demo_seed(): void
     }
 
     // Open gate
-    $db->prepare("UPDATE users SET stage='gate' WHERE id=?")->execute([$uid]);
+    _open_gate($db, $uid, $user_row);
     if ($stage === 'gate') {
         json_out(['token' => $token, 'stage' => $stage]);
         return;
     }
 
     // Main plan
-    $rm_key = 'self_taught_builder';
-    $db->prepare("UPDATE users SET stage='main',role_model_key=?,committed_at=UTC_TIMESTAMP() WHERE id=?")->execute([$rm_key, $uid]);
+    require_once __DIR__ . '/gate.php';
+    foreach (json_decode(file_get_contents(__DIR__ . '/../data/role_models.json'), true) as $rm) {
+        if ($rm['key'] === 'self_taught_builder') break;
+    }
+    gate_start_main($db, $uid, $rm);
     json_out(['token' => $token, 'stage' => $stage]);
 }
 

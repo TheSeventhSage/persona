@@ -17,7 +17,7 @@ function worker_run(int $max_seconds = 50): void {
             'SELECT * FROM jobs
              WHERE run_at <= UTC_TIMESTAMP() AND (locked_until IS NULL OR locked_until < UTC_TIMESTAMP())
                AND attempts < 5
-             ORDER BY run_at LIMIT 1 FOR UPDATE SKIP LOCKED'
+             ORDER BY run_at LIMIT 1 FOR UPDATE'
         );
         $st->execute();
         $job = $st->fetch();
