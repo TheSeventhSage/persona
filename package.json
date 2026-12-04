@@ -1,0 +1,24 @@
+{
+  "name": "persona",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PERSONA: an honest growth routine that earns the right to plan your dream.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "dev": "vite",
+    "api": "php -S 127.0.0.1:8080 -t api",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "workbox-window": "^7.4.1"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "vite-plugin-pwa": "^0.21.0"
+  }
+}

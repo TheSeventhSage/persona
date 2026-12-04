@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="premium" data-mode="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#020309" id="meta-theme" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PERSONA</title>
+  <link rel="icon" href="/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <!-- Theme applied before first paint — always dark -->
+  <script>
+    document.documentElement.setAttribute('data-theme', localStorage.getItem('persona_theme') || 'premium');
+    document.documentElement.setAttribute('data-mode', 'dark');
+  </script>
+  <link rel="stylesheet" href="/src/styles/tokens.css" />
+  <link rel="stylesheet" href="/src/styles/base.css" />
+</head>
+
+<body>
+  <!-- Shared background layer: gradient + grid + arches + glow -->
+  <div id="bg-layer">
+    <svg id="bg-arches" viewBox="0 0 390 844" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer arch -->
+      <path d="M-30 844 L-30 420 A225 225 0 0 1 420 420 L420 844" fill="none" stroke="rgba(79,107,255,.05)"
+        stroke-width="1" />
+      <!-- Mid arch -->
+      <path d="M60 844 L60 460 A175 175 0 0 1 330 460 L330 844" fill="none" stroke="rgba(79,107,255,.04)"
+        stroke-width="1" />
+      <!-- Inner arch -->
+      <path d="M130 844 L130 510 A65 65 0 0 1 260 510 L260 844" fill="none" stroke="rgba(79,107,255,.035)"
+        stroke-width="1" />
+    </svg>
+    <div id="bg-glow"></div>
+  </div>
+  <div id="app"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

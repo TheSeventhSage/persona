@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dev-dist/
+.env
+.env.*
+server/config.php
+server/vapid.json
+*.log
+.DS_Store
+Thumbs.db

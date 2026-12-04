@@ -1,0 +1,120 @@
+/* PERSONA tokens — single dark theme applied for all data-theme + data-mode */
+
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap");
+
+:root {
+  --font-ui: "Sora", system-ui, sans-serif;
+  --font-display: "Sora", system-ui, sans-serif;
+
+  --radius-card: 20px;
+  --radius-control: 14px;
+  --radius-pill: 999px;
+  --radius-tile: 16px;
+
+  --size-xs: 12px;
+  --size-sm: 14px;
+  --size-base: 16px;
+  --size-lg: 20px;
+  --size-xl: 26px;
+  --size-2xl: 34px;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --line-height: 1.5;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --tab-height: 72px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  --transition-fast: 120ms ease;
+  --transition-normal: 220ms ease;
+  --transition-slow: 380ms ease;
+
+  /* ── Colour palette ─────────────────────────────────── */
+  --bg: #020309;
+  --surface: #040714;
+  --sheet: #060919;
+  --soft: #0a0f20;
+  --line: rgba(79, 107, 255, 0.18);
+  --track: #1a2040;
+  --input: #141728;
+  --ink: #ffffff;
+  --muted: #9a9cab; /* neutral grey, ≥4.5:1 on #020309 */
+  --accent: #4f6bff;
+  --btn: #1a31cc;
+  --logo: #1d35e0;
+  --progress: #4f6bff;
+  --tile: #1729ad;
+  --selected: #0d1866;
+  --on-accent: #ffffff;
+  --good: #5be3ae;
+  --warn: #f59e0b;
+  --bad: #f87171;
+
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.7);
+
+  /* tab bar */
+  --tab-bg: rgba(4, 7, 20, 0.88);
+  --tab-blur: blur(20px) saturate(160%);
+  --tab-border: rgba(79, 107, 255, 0.12);
+  --lozenge-bg: #1a31cc;
+  --lozenge-color: #fff;
+
+  /* ring */
+  --ring-track: #1a2040;
+  --ring-fill: #4f6bff;
+  --ring-good: #5be3ae;
+
+  --meta-theme: #020309;
+
+  /* background gradient stops */
+  --bg-top: #020309;
+  --bg-bottom: #070c2e;
+}
+
+/* All theme/mode combos resolve to the same palette */
+[data-theme][data-mode] {
+  --bg: #020309;
+  --surface: #040714;
+  --sheet: #060919;
+  --soft: #0a0f20;
+  --line: rgba(79, 107, 255, 0.18);
+  --track: #1a2040;
+  --input: #141728;
+  --ink: #ffffff;
+  --muted: #9a9cab;
+  --accent: #4f6bff;
+  --btn: #1a31cc;
+  --logo: #1d35e0;
+  --progress: #4f6bff;
+  --tile: #1729ad;
+  --selected: #0d1866;
+  --on-accent: #ffffff;
+  --good: #5be3ae;
+  --warn: #f59e0b;
+  --bad: #f87171;
+  --shadow: 0 2px 16px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.7);
+  --tab-bg: rgba(4, 7, 20, 0.88);
+  --tab-blur: blur(20px) saturate(160%);
+  --tab-border: rgba(79, 107, 255, 0.12);
+  --lozenge-bg: #1a31cc;
+  --lozenge-color: #fff;
+  --ring-track: #1a2040;
+  --ring-fill: #4f6bff;
+  --ring-good: #5be3ae;
+  --meta-theme: #020309;
+}

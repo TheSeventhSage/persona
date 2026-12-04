@@ -1,0 +1,190 @@
+[
+  {
+    "key": "self_taught_builder",
+    "name": "The Self-Taught Builder",
+    "summary": "Learns to code at night, ships small products, earns first users, builds a company.",
+    "areas": ["skill", "mind"],
+    "stages": [
+      {
+        "name": "Foundation Skills",
+        "years_min": 0.5,
+        "years_max": 1.5,
+        "weekly_hours": 10,
+        "phase_goal": "Complete a structured course and ship one working project that solves a real problem.",
+        "habits": [
+          {"catalog_key": "coding",   "target": 60},
+          {"catalog_key": "reading",  "target": 15}
+        ],
+        "sacrifices": ["weekend social time", "gaming or TV after 8 PM"],
+        "failure": "Spends months learning frameworks without shipping anything."
+      },
+      {
+        "name": "First Product",
+        "years_min": 1,
+        "years_max": 3,
+        "weekly_hours": 15,
+        "phase_goal": "Launch a product with at least 10 paying users or 100 active free users.",
+        "habits": [
+          {"catalog_key": "deep_work", "target": 90},
+          {"catalog_key": "coding",    "target": 90}
+        ],
+        "sacrifices": ["most weekends", "quit_job may be needed", "comfort income"],
+        "failure": "Builds in secret for too long, launches to silence, gives up."
+      },
+      {
+        "name": "Traction",
+        "years_min": 2,
+        "years_max": 5,
+        "weekly_hours": 25,
+        "phase_goal": "Reach consistent monthly revenue that covers personal costs.",
+        "habits": [
+          {"catalog_key": "deep_work", "target": 120},
+          {"catalog_key": "coding",    "target": 120},
+          {"catalog_key": "reading",   "target": 20}
+        ],
+        "sacrifices": ["evenings", "holidays", "most social plans"],
+        "failure": "Plateaus and stops iterating. Burns out without building a process."
+      },
+      {
+        "name": "Company",
+        "years_min": 4,
+        "years_max": 10,
+        "weekly_hours": 40,
+        "phase_goal": "Hire first team member and delegate one core function.",
+        "habits": [
+          {"catalog_key": "deep_work",  "target": 180},
+          {"catalog_key": "journaling", "target": 15},
+          {"catalog_key": "reading",    "target": 25}
+        ],
+        "sacrifices": ["most personal time", "stability", "clear work-life boundary"],
+        "failure": "Cannot let go of control. Becomes a bottleneck and the company stalls."
+      }
+    ]
+  },
+  {
+    "key": "disciplined_scholar",
+    "name": "The Disciplined Scholar",
+    "summary": "Reading and study habits that compound into expertise, then teaching and influence.",
+    "areas": ["mind", "discipline"],
+    "stages": [
+      {
+        "name": "Daily Reader",
+        "years_min": 0.25,
+        "years_max": 1,
+        "weekly_hours": 7,
+        "phase_goal": "Read 12 books and write a summary of each.",
+        "habits": [
+          {"catalog_key": "reading",    "target": 20},
+          {"catalog_key": "journaling", "target": 10}
+        ],
+        "sacrifices": ["mindless scrolling", "passive entertainment"],
+        "failure": "Reads without taking notes and forgets everything within a month."
+      },
+      {
+        "name": "Specialist",
+        "years_min": 1,
+        "years_max": 3,
+        "weekly_hours": 12,
+        "phase_goal": "Develop one area of deep expertise, write 50 pieces of original thinking.",
+        "habits": [
+          {"catalog_key": "deep_work",  "target": 90},
+          {"catalog_key": "reading",    "target": 25},
+          {"catalog_key": "journaling", "target": 15}
+        ],
+        "sacrifices": ["breadth over depth", "casual social media", "quick wins"],
+        "failure": "Stays generalist, never builds a point of view others cite."
+      },
+      {
+        "name": "Teacher",
+        "years_min": 2,
+        "years_max": 6,
+        "weekly_hours": 15,
+        "phase_goal": "Build an audience or institution that grows from your teaching.",
+        "habits": [
+          {"catalog_key": "deep_work",  "target": 120},
+          {"catalog_key": "reading",    "target": 30},
+          {"catalog_key": "journaling", "target": 20}
+        ],
+        "sacrifices": ["anonymity", "time with casual friends", "comfortable obscurity"],
+        "failure": "Teaches without a consistent system. Audience grows then collapses."
+      },
+      {
+        "name": "Authority",
+        "years_min": 5,
+        "years_max": 15,
+        "weekly_hours": 20,
+        "phase_goal": "Be invited to speak, advise, or write at a scale that outlasts you.",
+        "habits": [
+          {"catalog_key": "deep_work",  "target": 150},
+          {"catalog_key": "reading",    "target": 35},
+          {"catalog_key": "journaling", "target": 25}
+        ],
+        "sacrifices": ["privacy", "rest days", "saying no to opportunities"],
+        "failure": "Keeps producing but never curates. Reputation dilutes instead of compounding."
+      }
+    ]
+  },
+  {
+    "key": "steady_earner",
+    "name": "The Steady Earner",
+    "summary": "Tracks, saves, and grows skills that turn a salary into assets and ownership.",
+    "areas": ["money", "discipline"],
+    "stages": [
+      {
+        "name": "Control",
+        "years_min": 0.5,
+        "years_max": 1.5,
+        "weekly_hours": 5,
+        "phase_goal": "Track every naira for 90 days, eliminate two recurring wasteful expenses.",
+        "habits": [
+          {"catalog_key": "budget_track", "target": 1},
+          {"catalog_key": "early_wake",   "target": 1}
+        ],
+        "sacrifices": ["impulse buys", "keeping up appearances", "unplanned outings"],
+        "failure": "Tracks for two weeks, stops, and returns to the same habits."
+      },
+      {
+        "name": "Surplus",
+        "years_min": 1,
+        "years_max": 3,
+        "weekly_hours": 8,
+        "phase_goal": "Build a 3-month emergency fund and start one income stream outside salary.",
+        "habits": [
+          {"catalog_key": "budget_track", "target": 1},
+          {"catalog_key": "save",         "target": 2000},
+          {"catalog_key": "deep_work",    "target": 60}
+        ],
+        "sacrifices": ["comfort spending", "staying in a low-pay role", "financial passivity"],
+        "failure": "Saves but invests in something poorly understood and loses the surplus."
+      },
+      {
+        "name": "Leverage",
+        "years_min": 2,
+        "years_max": 6,
+        "weekly_hours": 12,
+        "phase_goal": "Have assets that generate at least 20% of monthly expenses passively.",
+        "habits": [
+          {"catalog_key": "deep_work",    "target": 90},
+          {"catalog_key": "save",         "target": 5000},
+          {"catalog_key": "reading",      "target": 20}
+        ],
+        "sacrifices": ["lifestyle inflation", "peers who avoid money talk", "comfort zone employment"],
+        "failure": "Income rises but expenses rise faster. No assets accumulate."
+      },
+      {
+        "name": "Ownership",
+        "years_min": 5,
+        "years_max": 12,
+        "weekly_hours": 15,
+        "phase_goal": "Own an asset, stake, or business that runs without daily input.",
+        "habits": [
+          {"catalog_key": "deep_work",    "target": 120},
+          {"catalog_key": "journaling",   "target": 10},
+          {"catalog_key": "reading",      "target": 25}
+        ],
+        "sacrifices": ["safety of employment", "other people's timelines", "quit_job"],
+        "failure": "Waits for the perfect moment. Keeps trading time for money indefinitely."
+      }
+    ]
+  }
+]
