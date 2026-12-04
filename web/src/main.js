@@ -27,6 +27,38 @@ export function toast(msg, type = '', duration = 3200) {
   setTimeout(() => el.remove(), duration);
 }
 
+export function infoSheet(html) {
+  let bd = document.getElementById('info-backdrop');
+  let sh = document.getElementById('info-sheet');
+  if (!sh) {
+    bd = document.createElement('div'); bd.id = 'info-backdrop'; bd.className = 'sheet-backdrop';
+    sh = document.createElement('div'); sh.id = 'info-sheet'; sh.className = 'sheet';
+    document.body.append(bd, sh);
+  }
+  sh.innerHTML = `<div class="sheet-handle"></div>${html}
+    <button class="btn btn--primary" id="info-ok" style="margin-top:var(--space-6);">Got it</button>`;
+  const close = () => { sh.classList.remove('open'); bd.classList.remove('open'); };
+  bd.onclick = close;
+  sh.querySelector('#info-ok').onclick = close;
+  requestAnimationFrame(() => { sh.classList.add('open'); bd.classList.add('open'); });
+}
+
+const STAGE_INTRO = {
+  assessment: ['Your 21 days are done', 'Here is what you actually kept, and what comes next.'],
+  foundation: ['Time to build your base', 'Your record showed some gaps. This short plan steadies you before the main path.'],
+  gate: ['You earned the gate', 'Your record held up. Now pick who you are walking toward.'],
+  main: ['Your main plan starts', 'Same daily rhythm: promise, do it, log it. The goals get bigger.'],
+};
+
+function _stageIntro(stage) {
+  const intro = STAGE_INTRO[stage];
+  const key = 'persona_seen_' + stage;
+  if (!intro || localStorage.getItem(key)) return;
+  localStorage.setItem(key, '1');
+  infoSheet(`<h2 style="margin-bottom:var(--space-3);">${intro[0]}</h2>
+    <p style="color:var(--muted);line-height:1.5;">${intro[1]}</p>`);
+}
+
 /* ── App state ────────────────────────────────────────────── */
 let _state = null;
 let _route = null;
@@ -58,6 +90,8 @@ const ROUTES = {
 
 export async function navigate(route, params = {}) {
   _route = route;
+  const intro = STAGE_INTRO[route] ? route : (route === 'today' && _state?.user?.stage === 'main' ? 'main' : null);
+  if (intro) _stageIntro(intro);
   const loader = ROUTES[route] || ROUTES['today'];
   app.innerHTML = '<div class="loading"><div class="spinner"></div></div>';
   try {

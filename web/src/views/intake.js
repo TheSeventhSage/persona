@@ -50,10 +50,23 @@ export default function intakeView(el) {
     areas: [], claims: {}, triggers: [], if_then_plans: [], milestones: [],
     life_facts: { free_hours: 10, work_status: 'employed', dependants: 0, best_time: 'evening' },
     window_start: null, window_end: null,
+    /* keyed by milestone title so custom milestones work */
+    planned_times: {},
   };
 
-  const STEPS = [renderAreas, renderLifeFacts, renderTriggers, renderIfThen, renderMilestones, renderWindow, renderSummary];
-  const TOTAL = STEPS.length;
+  /* fixed base steps before timed screens are known */
+  const BASE = [renderAreas, renderLifeFacts, renderTriggers, renderIfThen,
+    renderMilestones, renderWindow];
+  /* assume 3 timed screens */
+  let TOTAL = BASE.length + 4;
+  let STEPS = [...BASE, renderSummary];
+
+  /* rebuild steps after milestones chosen; freeze TOTAL */
+  function afterMilestones() {
+    const timedMs = data.milestones.filter(m => m.type === 'time');
+    STEPS = [...BASE, ...timedMs.map(m => c => renderTimedTime(c, m)), renderSummary];
+    TOTAL = STEPS.length;
+  }
 
   function render() {
     el.innerHTML = `
@@ -76,9 +89,9 @@ export default function intakeView(el) {
     STEPS[step](el.querySelector('#step-content'));
   }
 
-  function next() { step++; if (step >= TOTAL) submit(); else render(); }
+  function next() { step++; if (step >= STEPS.length) submit(); else render(); }
 
-  /* Step 1: areas */
+  /* Step 1 */
   function renderAreas(c) {
     c.innerHTML = `
       <h1 style="margin-bottom:var(--space-3);">Which two areas will you grow first?</h1>
@@ -106,11 +119,8 @@ export default function intakeView(el) {
       `;
       tile.addEventListener('click', () => {
         const k = tile.dataset.key;
-        if (data.areas.includes(k)) {
-          data.areas = data.areas.filter(x => x !== k);
-        } else if (data.areas.length < 2) {
-          data.areas.push(k);
-        }
+        if (data.areas.includes(k)) data.areas = data.areas.filter(x => x !== k);
+        else if (data.areas.length < 2) data.areas.push(k);
         render();
       });
       grid.appendChild(tile);
@@ -121,7 +131,7 @@ export default function intakeView(el) {
     });
   }
 
-  /* Step 2: life facts */
+  /* Step 2 */
   function renderLifeFacts(c) {
     c.innerHTML = `
       <h1 style="margin-bottom:var(--space-3);">Tell me about your week.</h1>
@@ -170,7 +180,7 @@ export default function intakeView(el) {
     });
   }
 
-  /* Step 3: triggers */
+  /* Step 3 */
   function renderTriggers(c) {
     c.innerHTML = `
       <h1 style="margin-bottom:var(--space-3);">What breaks your routine?</h1>
@@ -205,7 +215,7 @@ export default function intakeView(el) {
     c.querySelector('#next-btn').addEventListener('click', next);
   }
 
-  /* Step 4: if-then per trigger */
+  /* Step 4 */
   function renderIfThen(c) {
     const remaining = data.triggers.filter(t => !data.if_then_plans.find(p => p.trigger === t));
     if (!remaining.length) { next(); return; }
@@ -225,7 +235,7 @@ export default function intakeView(el) {
         <button class="btn btn--ghost" id="skip-btn" style="margin-top:var(--space-2);">Skip this one</button>
       </div>
     `;
-    const save = (plan) => {
+    const save = plan => {
       data.if_then_plans.push({ trigger, plan: plan || '' });
       renderIfThen(c);
     };
@@ -233,7 +243,7 @@ export default function intakeView(el) {
     c.querySelector('#skip-btn').addEventListener('click', () => save(''));
   }
 
-  /* Step 5: milestones */
+  /* Step 5 */
   function renderMilestones(c) {
     const available = data.areas.flatMap(a => (MILESTONES[a] || []).map(m => ({ ...m, area: a })));
     c.innerHTML = `
@@ -277,17 +287,24 @@ export default function intakeView(el) {
         const cb = c.querySelector(`#ms-${m.key}`);
         if (cb?.checked) {
           const target = parseFloat(c.querySelector(`input.target-input[data-key="${m.key}"]`)?.value || m.default);
-          sel.push({ catalog_key: m.key, title: m.label, area: m.area, type: m.type, target, unit: m.unit, proof_type: m.proof, min_target: m.min, min_unit: m.unit });
+          sel.push({
+            catalog_key: m.key, title: m.label, area: m.area, type: m.type,
+            target, unit: m.unit, proof_type: m.proof, min_target: m.min, min_unit: m.unit
+          });
         }
       });
       const err = c.querySelector('#ms-err');
       if (sel.length < 2 || sel.length > 3) { err.textContent = 'Choose 2 or 3 milestones.'; err.style.display = 'block'; return; }
       if (!data.areas.every(a => sel.some(s => s.area === a))) { err.textContent = 'At least one milestone per area.'; err.style.display = 'block'; return; }
-      data.milestones = sel; err.style.display = 'none'; next();
+      data.milestones = sel;
+      /* freeze total and inject timed screens */
+      afterMilestones();
+      err.style.display = 'none';
+      next();
     });
   }
 
-  /* Step 6: window */
+  /* Step 6 (now before timed screens): window */
   function renderWindow(c) {
     const def = { morning: ['07:00', '10:00'], afternoon: ['15:00', '18:00'], evening: ['20:00', '23:00'], night: ['21:00', '00:00'] };
     const [ds, de] = def[data.life_facts.best_time] || ['20:00', '23:00'];
@@ -318,7 +335,55 @@ export default function intakeView(el) {
     });
   }
 
-  /* Step 7: summary */
+  /* Step 6+n: one screen per timed milestone */
+  function renderTimedTime(c, m) {
+    /* use m.title and m.target (fields that exist on chosen milestones) */
+    const defaults = { morning: '07:00', afternoon: '15:00', evening: '20:00', night: '21:00' };
+    /* key by title so custom milestones work */
+    const defTime = data.planned_times[m.title] || defaults[data.life_facts.best_time] || '20:00';
+    c.innerHTML = `
+      <h1 style="margin-bottom:var(--space-3);">When will you do<br>${m.title}?</h1>
+      <p class="text-muted" style="font-size:var(--size-sm);margin-bottom:var(--space-6);">
+        ${m.target} ${m.unit}. Pick a time that fits your day.
+      </p>
+      <div class="field">
+        <label class="field-label">Start time</label>
+        <input class="input" type="time" id="timed-time" value="${defTime}" />
+      </div>
+      <p id="timed-err" class="field-error" style="display:none;"></p>
+      <div class="action-bar" style="position:static;background:none;padding:0;">
+        <button class="btn btn--primary" id="next-btn">Continue</button>
+      </div>
+    `;
+    c.querySelector('#next-btn').addEventListener('click', () => {
+      const val = c.querySelector('#timed-time').value;
+      const err = c.querySelector('#timed-err');
+      if (!val) { err.textContent = 'Set a start time.'; err.style.display = 'block'; return; }
+      /* window_end is now known (window step runs before timed screens) */
+      const we = data.window_end;
+      if (we) {
+        const [sh, sm] = val.split(':').map(Number);
+        const [wsh, wsm] = (data.window_start || '00:00').split(':').map(Number);
+        const [eh, em] = we.split(':').map(Number);
+        const startMin = sh * 60 + sm;
+        let endMin = eh * 60 + em;
+        const winStartMin = wsh * 60 + wsm;
+        /* midnight wrap only when window itself crosses midnight */
+        if (endMin < winStartMin) endMin += 1440;
+        if (startMin + m.target > endMin) {
+          err.textContent = `${m.title} finishes after your window closes. Choose an earlier time.`;
+          err.style.display = 'block';
+          return;
+        }
+      }
+      /* key by title */
+      data.planned_times[m.title] = val;
+      err.style.display = 'none';
+      next();
+    });
+  }
+
+  /* Last step: summary */
   function renderSummary(c) {
     const aLabels = data.areas.map(a => AREAS.find(x => x.key === a)?.label).join(' + ');
     c.innerHTML = `
@@ -328,8 +393,12 @@ export default function intakeView(el) {
       </p>
       <div style="background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-card);padding:var(--space-5);margin-bottom:var(--space-5);">
         <div class="row"><div class="row-body"><div class="row-title">Areas</div><div class="row-sub">${aLabels}</div></div></div>
-        <div class="row"><div class="row-body"><div class="row-title">Milestones</div><div class="row-sub">${data.milestones.map(m => m.title + ' - ' + m.target + ' ' + m.unit).join(', ')}</div></div></div>
-        <div class="row" style="border:none;"><div class="row-body"><div class="row-title">Window</div><div class="row-sub">${data.window_start} – ${data.window_end}</div></div></div>
+        <div class="row"><div class="row-body"><div class="row-title">Milestones</div><div class="row-sub">${data.milestones.map(m => {
+      /* lookup by title */
+      const pt = data.planned_times[m.title];
+      return m.title + ', ' + m.target + ' ' + m.unit + (pt ? ' at ' + _fmt12(pt) : '');
+    }).join(' / ')}</div></div></div>
+        <div class="row" style="border:none;"><div class="row-body"><div class="row-title">Window</div><div class="row-sub">${data.window_start} to ${data.window_end}</div></div></div>
       </div>
       <p class="text-muted" style="font-size:var(--size-xs);line-height:1.6;margin-bottom:var(--space-6);">
         These settings lock for 21 days. No changes during the test.
@@ -349,8 +418,13 @@ export default function intakeView(el) {
       await api('intake', {
         areas: data.areas, claims: data.claims, triggers: data.triggers,
         if_then_plans: data.if_then_plans.filter(p => p.plan),
-        milestones: data.milestones, life_facts: data.life_facts,
-        window_start: data.window_start, window_end: data.window_end,
+        /* carry planned_time keyed by title */
+        milestones: data.milestones.map(m => ({
+          ...m, planned_time: data.planned_times[m.title] || null,
+        })),
+        life_facts: data.life_facts,
+        window_start: data.window_start,
+        window_end: data.window_end,
       });
       navigate('today');
     } catch (ex) {
@@ -360,4 +434,11 @@ export default function intakeView(el) {
   }
 
   render();
+}
+
+function _fmt12(t) {
+  if (!t) return '';
+  const [h, m] = String(t).split(':');
+  const hour = parseInt(h);
+  return (hour % 12 || 12) + ':' + String(m).padStart(2, '0') + ' ' + (hour < 12 ? 'AM' : 'PM');
 }

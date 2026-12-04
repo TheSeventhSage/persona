@@ -160,7 +160,7 @@ function _bubble(msg) {
 }
 
 function _proposalCard(p) {
-  const kinds = { minimum_version: 'Use minimum version', target_change: 'Adjust target', new_stream: 'New stream', rejuvenation: '7-day recovery program' };
+  const kinds = { minimum_version: 'Use a short version', target_change: 'Adjust target', new_stream: 'New stream', rejuvenation: '7-day recovery program' };
   return `<div data-card style="background:var(--surface);border:1px solid var(--accent);border-radius:var(--radius-card);padding:var(--space-4);margin-bottom:var(--space-3);">
     <div style="font-size:var(--size-xs);color:var(--accent);font-weight:var(--weight-semibold);margin-bottom:var(--space-1);">
       ${kinds[p.kind] || p.kind}

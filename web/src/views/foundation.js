@@ -17,13 +17,13 @@ export default async function foundationView(el) {
 
   const profileInfo = {
     unstable: {
-      title: 'Unstable: 14-day foundation',
-      desc: 'Full milestones, every day. Exit when two consecutive days do not miss and your weekly swing is under 15 points.',
+      title: 'Your 14-day foundation',
+      desc: 'Keep every promise, every day. You move on after two clean days in a row and steady weeks.',
       length: 14,
     },
     struggling: {
-      title: 'Struggling: build from one habit',
-      desc: 'Start with one anchor habit. Add the next every 7 days in a row. Exit at 80% over 14 days on the small versions.',
+      title: 'Build from one habit',
+      desc: 'Start with one habit. Add the next after 7 days in a row. You move on at 80% kept over 14 days.',
       length: 21,
     },
   };
@@ -33,7 +33,7 @@ export default async function foundationView(el) {
   el.innerHTML = `
     <div class="screen screen--bare" style="padding:var(--space-5);">
       <div style="margin-bottom:var(--space-6);">
-        <div class="text-muted text-sm mb-2">Foundation: Day ${daysSince}</div>
+        <div class="text-muted text-sm mb-2">Foundation, Day ${daysSince}</div>
         <h1>${info.title}</h1>
       </div>
 
@@ -51,7 +51,7 @@ export default async function foundationView(el) {
         <p style="font-size:var(--size-sm);color:var(--muted);line-height:1.6;">${info.desc}</p>
       </div>
 
-      ${_renderFoundationStats(phase_stats, days)}
+      ${_renderFoundationStats(phase_stats, days, phase)}
 
       <button class="btn btn--primary" id="go-today">Go to today</button>
     </div>
@@ -60,9 +60,12 @@ export default async function foundationView(el) {
   el.querySelector('#go-today').addEventListener('click', () => navigate('today'));
 }
 
-function _renderFoundationStats(stats, days) {
-  if (!stats) return '';
-  const avg = stats.days_closed > 0 ? (stats.score_avg * 100).toFixed(0) : '--';
+function _renderFoundationStats(stats, allDays, phase) {
+  const days = phase?.start_date ? allDays.filter(d => d.day >= phase.start_date) : allDays;
+  if (!stats || !days.length) {
+    return `<p style="color:var(--muted);line-height:1.5;margin-bottom:var(--space-6);">Your first day closes tonight. Your progress shows here after that.</p>`;
+  }
+  const avg = (stats.score_avg * 100).toFixed(0);
   const last7 = days.slice(-7);
   const missRow = _consecutiveMisses(days);
 
@@ -70,14 +73,14 @@ function _renderFoundationStats(stats, days) {
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3);margin-bottom:var(--space-5);">
       <div class="card--soft" style="padding:var(--space-4);border-radius:var(--radius-card);">
         <div style="font-size:var(--size-xl);font-weight:var(--weight-bold);color:var(--accent);">${avg}%</div>
-        <div class="text-sm text-muted">Avg score</div>
+        <div class="text-sm text-muted">Kept on average</div>
       </div>
       <div class="card--soft" style="padding:var(--space-4);border-radius:var(--radius-card);">
         <div style="font-size:var(--size-xl);font-weight:var(--weight-bold);color:${missRow > 1 ? 'var(--bad)' : 'var(--good)'};">${missRow}</div>
-        <div class="text-sm text-muted">Consecutive misses</div>
+        <div class="text-sm text-muted">Misses in a row</div>
       </div>
     </div>
-      <div style="font-size:var(--size-xs);color:var(--muted);font-weight:var(--weight-semibold);margin-bottom:var(--space-2);">Last 7 days</div>
+      <div style="font-size:var(--size-xs);color:var(--muted);font-weight:var(--weight-semibold);margin-bottom:var(--space-2);">Recent days</div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:var(--space-2);">
         ${last7.map(d => {
     const dateShort = new Date(d.day + 'T12:00:00').toLocaleDateString('en-NG', { month: 'short', day: 'numeric' });

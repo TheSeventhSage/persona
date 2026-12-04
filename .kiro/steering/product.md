@@ -25,7 +25,7 @@ Most habit apps take the user's word. PERSONA checks it. A new user states their
 
 1. **Join.** Install the PWA, sign up, make the honesty pledge.
 2. **Intake.** Pick two of six areas (Mind, Skill and Career, Body, Discipline, Money, Character and People), state how many days a week they really do each habit, name what breaks their routine with an if-then plan for each, give life facts (free hours, work, dependants, best time of day), choose two or three daily milestones (preset or their own) with measurable targets and a clear proof type, and choose a 3-hour check-in window. Locked for the test.
-3. **21-day test.** Each morning the user predicts yes, maybe or no for each milestone and plans when. Practice can run on the in-app focus timer. In the chosen window they check in with proof, every entry is marked verified, self-reported or flagged, and misses are tied to their own triggers. A rescue reminder comes 30 minutes before close. Levels are computed from what was actually done, unlogged means missed, and targets never ease during the test.
+3. **21-day test.** Each morning the user predicts yes, maybe or no for each milestone and plans when. Timed milestones run on the in-app focus timer at the start time the user chose at intake. In the chosen window they check in with proof, every entry is marked verified, self-reported or flagged, and misses are tied to their own triggers. A rescue reminder comes 30 minutes before close. Levels are computed from what was actually done, unlogged means missed, and targets never ease during the test.
 4. **Assessment (day 22).** Said versus did, calibration score, trust share, the costliest excuse, consistency trend, growth profile, and bad-day analysis with a suggested minimum version of the routine.
 5. **Foundation, by profile.**
    - Consistently growing: no foundation. The test was the proof. Straight to the gate.
@@ -43,7 +43,7 @@ In scope:
 - The gate with three role-model archetypes, the honest price and the journey map.
 - Main plan phase one with daily and weekly loops and extra tasks.
 - The in-app agent: chat, smart notifications, proposals the user accepts or declines.
-- Push notifications, offline check-ins, installable PWA, and three themes (Premium, Calm, Mirror) in light and dark.
+- Push notifications, offline check-ins, installable PWA, and one dark theme.
 - Built to the scale rules in `architecture.md` from day one.
 - Demo mode that moves through days so the full journey fits a three-minute video.
 

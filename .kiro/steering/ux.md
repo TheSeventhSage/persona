@@ -29,34 +29,26 @@ Earlier versions felt overwhelming even though the logic was right. Every screen
 - One accent, reserved for the primary action and key progress.
 - Good, warning and bad colours only for state.
 - Text contrast at least 4.5:1.
-- Light theme by default with a cared-for dark mode.
+- One dark theme, matching `docs/PERSONA_UI_Screens`.
 
 ## Feel
 
 - Familiar patterns first: bottom tabs, bottom sheets, checkmarks, toggles.
 - Instant visual feedback on every tap. Celebrate completions.
 - Empty states: one sentence and one action.
-- One signature element: the daily progress ring and the journey path. No decoration elsewhere.
+- One signature element: the daily arch progress and the journey path. No decoration elsewhere.
 
-## Themes
+## Theme
 
-PERSONA ships a theme system, not one hard-coded palette. The three directions on the design canvas (PERSONA UI Directions) are the themes:
-
-| Theme | Light mode | Dark mode | Signature |
-| --- | --- | --- | --- |
-| Premium | Soft grey with a violet accent | Near-black with a violet accent, glass tab bar, slow gradient glow | Glass tab bar, daily ring |
-| Calm | Cool light grey with an indigo accent | Charcoal with a soft indigo accent | Daily ring, 21-day path |
-| Mirror | Daybreak: warm parchment with a rust accent | Midnight: deep violet-black with a candle-amber accent | Ghost ring for what you said, solid ring for what you did, arched mirror frame |
+PERSONA ships one dark theme, taken from the screens in `docs/PERSONA_UI_Screens`: a near-black to deep blue background with a faint grid and arches, a single blue accent, and a mint green for done.
 
 Rules:
 
-- Every colour, radius and shadow is a CSS custom property. Components never use raw hex values.
-- The theme is set on the root element as `data-theme` (premium, calm or mirror) and `data-mode` (light or dark). Mode defaults to the phone's setting.
-- The user changes theme and mode under You. The choice is saved on the device and in `users.theme`, so it follows them across devices.
-- The saved theme is applied before first paint, so the screen never flashes the wrong colours.
-- Every theme must meet the same contrast rules in both modes.
-- Shared token names: `--bg`, `--surface`, `--soft`, `--line`, `--track`, `--ink`, `--muted`, `--accent`, `--on-accent`, `--good`, `--warn`, `--bad`, `--shadow`, `--radius-card`, `--radius-control`, `--font-ui`, `--font-display`.
-- Motion such as the gradient glow and the mirror fog is turned off when the phone asks for reduced motion.
+- Every colour, radius and shadow is a CSS custom property in `tokens.css`. Components never use raw hex values.
+- The theme is applied before first paint, so the screen never flashes the wrong colours.
+- Text meets the contrast rules above on every surface.
+- Motion such as the background glow is turned off when the phone asks for reduced motion.
+- A light mode may come later. Because components only use tokens, it needs no component changes.
 
 ## Design references to consider
 

@@ -3,8 +3,6 @@ declare(strict_types=1);
 
 // Pure: proof quality checks.
 
-$STOCK_WORDS = ['done', 'yes', 'ok', 'completed', 'finished', 'did it', 'yep', 'yup', 'sure', 'fine'];
-
 function proof_check(array $milestone, array $proof_data, array $past_entries): string {
     // Returns 'specific', 'vague', or 'contradicted'
     $fields = $milestone['detail_fields'] ?? [];
@@ -15,7 +13,7 @@ function proof_check(array $milestone, array $proof_data, array $past_entries): 
         $val = trim((string)($proof_data[$f['key']] ?? ''));
         if ($val === '') return 'vague';
         if (_is_stock($val)) return 'vague';
-        if (strlen($val) < 3) return 'vague';
+        if (!is_numeric($val) && strlen($val) < 3) return 'vague';
     }
 
     // Free text under 15 chars counts as vague
@@ -59,8 +57,8 @@ function _main_text(array $proof, array $fields): string {
 }
 
 function _is_stock(string $val): bool {
-    global $STOCK_WORDS;
-    return in_array(strtolower($val), $STOCK_WORDS, true);
+    static $stock = ['done', 'yes', 'ok', 'completed', 'finished', 'did it', 'yep', 'yup', 'sure', 'fine'];
+    return in_array(strtolower($val), $stock, true);
 }
 
 function proof_quality_to_score_multiplier(string $quality): float {

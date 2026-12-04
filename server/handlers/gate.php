@@ -58,7 +58,7 @@ function handle_price(): void
         $dependants = (int) ($life_facts['dependants'] ?? 0);
         $work_status = $life_facts['work_status'] ?? '';
         foreach ($stage['sacrifices'] as $sac) {
-            if ($sac === 'quit_job' && ($dependants > 0 || $work_status === 'full_time')) {
+            if ($sac === 'quit_job' && ($dependants > 0 || in_array($work_status, ['full_time', 'employed'], true))) {
                 $adjustments[] = 'Keep your income until stage 2 is proven.';
             }
         }
@@ -129,15 +129,26 @@ function handle_commit(): void
         $db->prepare('INSERT IGNORE INTO phase_stats (phase_id,days_closed,score_sum) VALUES (?,0,0)')
             ->execute([$phase_id]);
 
-        // Milestones from stage 0 habits
+        /* load previous milestones to carry planned_time */
+        $prev_ms = $db->prepare('SELECT catalog_key, planned_time FROM milestones WHERE user_id=? AND active=1 ORDER BY id DESC');
+        $prev_ms->execute([$uid]);
+        $prev_planned = [];
+        foreach ($prev_ms->fetchAll() as $pm) {
+            if ($pm['planned_time'] && !isset($prev_planned[$pm['catalog_key']])) {
+                $prev_planned[$pm['catalog_key']] = $pm['planned_time'];
+            }
+        }
+
+        /* Milestones from stage 0 habits */
         require_once __DIR__ . '/../catalog.php';
         $cat = catalog_milestones();
         foreach ($stage0['habits'] as $sort => $habit) {
             $cm = $cat[$habit['catalog_key']] ?? [];
             $target = (float) ($target_overrides[$habit['catalog_key']] ?? $habit['target'] ?? ($cm['target'] ?? 1));
+            $planned_time = $prev_planned[$habit['catalog_key']] ?? null;
             $db->prepare(
-                'INSERT INTO milestones (user_id,phase_id,catalog_key,title,area,type,target,unit,proof_type,detail_fields,min_target,min_unit,is_minimum,sort,active)
-                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,0,?,1)'
+                'INSERT INTO milestones (user_id,phase_id,catalog_key,title,area,type,target,unit,proof_type,detail_fields,min_target,min_unit,planned_time,is_minimum,sort,active)
+                 VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,0,?,1)'
             )->execute([
                         $uid,
                         $phase_id,
@@ -151,6 +162,7 @@ function handle_commit(): void
                         json_encode($cm['detail_fields'] ?? []),
                         $cm['min_target'] ?? $target,
                         $cm['min_unit'] ?? '',
+                        $planned_time,
                         $sort,
                     ]);
         }

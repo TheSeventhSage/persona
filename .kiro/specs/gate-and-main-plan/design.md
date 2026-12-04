@@ -35,7 +35,7 @@ For each stage:
 
 ## Journey map
 
-A single SVG view: the role model's four stages as a path along the top, the user's phases mirrored below, a "you are here" marker on the current phase, and stage years as ranges. This is the product's signature element alongside the daily ring.
+A single SVG view: the role model's four stages as a path along the top, the user's phases mirrored below, a "you are here" marker on the current phase, and stage years as ranges. This is the product's signature element alongside the daily arch.
 
 ## Phases
 

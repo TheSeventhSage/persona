@@ -104,9 +104,9 @@ function _phase_stats_update(PDO $db, int $phase_id, int $uid, string $day, arra
     $st = $db->prepare('SELECT * FROM phase_stats WHERE phase_id=?');
     $st->execute([$phase_id]);
     $ps = $st->fetch();
-    $per = $ps ? (json_decode($ps['per_milestone'], true) ?? []) : [];
-    $trust = $ps ? (json_decode($ps['trust_counts'], true) ?? []) : [];
-    $excuses = $ps ? (json_decode($ps['excuse_counts'], true) ?? []) : [];
+    $per = $ps ? (json_decode($ps['per_milestone'] ?? '{}', true) ?? []) : [];
+    $trust = $ps ? (json_decode($ps['trust_counts'] ?? '{}', true) ?? []) : [];
+    $excuses = $ps ? (json_decode($ps['excuse_counts'] ?? '{}', true) ?? []) : [];
 
     foreach ($milestones as $m) {
         if (!$m['active']) continue;

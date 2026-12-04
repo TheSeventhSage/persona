@@ -123,6 +123,14 @@ function handle_state(): void {
     $safe_user = $user;
     unset($safe_user['password_hash']);
 
+    $ft = $db->prepare(
+        'SELECT milestone_id, SUM(active_seconds) AS secs FROM focus_sessions
+         WHERE user_id=? AND day=? AND ended_at IS NOT NULL GROUP BY milestone_id'
+    );
+    $ft->execute([$uid, $today]);
+    $focus_today = [];
+    foreach ($ft->fetchAll() as $r) $focus_today[(string)$r['milestone_id']] = (int)$r['secs'];
+
     json_out([
         'user'           => $safe_user,
         'today'          => $today,
@@ -151,6 +159,8 @@ function handle_state(): void {
         'assessment'     => $assessment,
         'protocol'       => $protocol,
         'push_enabled'   => $has_push,
+        'push_available' => !empty(CFG['vapid_public_key'] ?? ''),
+        'focus_today'    => (object)$focus_today,
         'pending_excuses' => $pending_excuses,
         'role_model'     => $role_model,
         'program'        => $program,

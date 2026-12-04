@@ -95,6 +95,7 @@ CREATE TABLE IF NOT EXISTS milestones (
   detail_fields JSON,
   min_target    DECIMAL(10,2),
   min_unit      VARCHAR(40),
+  planned_time  TIME,
   is_minimum    TINYINT(1)   NOT NULL DEFAULT 0,
   sort          TINYINT UNSIGNED NOT NULL DEFAULT 0,
   active        TINYINT(1)   NOT NULL DEFAULT 1,

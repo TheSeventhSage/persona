@@ -85,3 +85,13 @@ See `.kiro/steering/architecture.md` for the full design — stateless API, cons
 ## License
 
 MIT
+Email: test@persona.demo
+Password: demopass123
+Email: assessment@persona.demo
+Password: demopass123
+Email: foundation@persona.demo
+Password: demopass123
+Email: gate@persona.demo
+Password: demopass123
+Email: main@persona.demo
+Password: demopass123

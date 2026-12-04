@@ -35,17 +35,13 @@ function _level_quantity(float $target, float $amount): array {
 }
 
 function _level_time(float $target, float $amount): array {
-    $diff = abs($target - $amount);
-    if ($amount <= 0 && $target > 0) return ['level' => 'missed', 'score' => 0.0, 'stretch' => false];
     if ($target === 0.0) {
         // "no social media" style: amount = minutes spent (lower is better)
         return $amount === 0.0
             ? ['level' => 'done', 'score' => 1.0, 'stretch' => false]
             : ['level' => 'missed', 'score' => 0.0, 'stretch' => false];
     }
-    if ($diff <= 10)  return ['level' => 'done',   'score' => 1.0, 'stretch' => false];
-    if ($diff <= 30)  return ['level' => 'partly', 'score' => 0.5, 'stretch' => false];
-    return                   ['level' => 'missed', 'score' => 0.0, 'stretch' => false];
+    return _level_quantity($target, $amount);
 }
 
 function _level_yesno(float $amount): array {

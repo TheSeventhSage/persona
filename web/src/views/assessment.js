@@ -78,7 +78,7 @@ function _triCard(r) {
   const kept = r.calibration !== null ? Math.round((r.calibration || 0) * 100) : Math.round((r.consistency || 0) * 100);
 
   return `
-    <div class="card" style="padding:var(--space-5);display:grid;grid-template-columns:${hasPred ? '1fr 1fr 1fr' : '1fr 1fr'};text-align:center;margin-bottom:var(--space-4);">
+    <div class="card" style="padding:var(--space-5);display:grid;grid-template-columns:${hasPred ? '1fr 1fr 1fr' : '1fr'};text-align:center;margin-bottom:var(--space-4);">
       ${hasPred ? `
         <div>
           <div style="font-size:var(--size-2xl);font-weight:var(--weight-bold);">${said}</div>
@@ -131,7 +131,7 @@ function _badDayCard(r) {
           </div>
         </div>`;
   }).join('')}
-      ${protocol ? `<p style="font-size:var(--size-sm);color:var(--muted);">Minimum version on bad days: ${protocol}.</p>` : ''}
+      ${protocol ? `<p style="font-size:var(--size-sm);color:var(--muted);">On a bad day, do the short version: ${protocol}.</p>` : ''}
     </div>`;
 }
 

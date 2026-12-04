@@ -16,7 +16,13 @@ export function timerStart(milestoneId) {
     pauseAt:   null,
     interval:  null,
   };
-  api('focus-start', { client_id: clientId, milestone_id: milestoneId }).catch(() => {});
+  api('focus-start', { client_id: clientId, milestone_id: milestoneId }).catch(e => {
+    if (e?.message === 'offline' || _state?.clientId !== clientId) return;
+    clearInterval(_state.interval);
+    document.removeEventListener('visibilitychange', _onVisibility);
+    _state = null;
+    _listeners.forEach(h => h({ milestoneId, error: e.message }));
+  });
   _state.interval = setInterval(_tick, 1000);
   document.addEventListener('visibilitychange', _onVisibility);
   _emit();

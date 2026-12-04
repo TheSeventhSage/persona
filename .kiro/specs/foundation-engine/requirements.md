@@ -35,6 +35,8 @@ The foundation engine covers everything from sign-up to the end of the foundatio
 11. THE SYSTEM SHALL let the user write their own milestone, with area, type, amount, unit and proof type, beside the presets.
 12. THE SYSTEM SHALL show each milestone's proof type when it is chosen, such as "Proof: pages read and one action point".
 13. THE SYSTEM SHALL show the baseline next to each target on the summary, such as "Last week: 3/7, target: 7/7", and reuse it in the assessment.
+14. WHEN a timed milestone is chosen THE SYSTEM SHALL ask, on its own screen after the window is set, what time the user will start it, defaulting from their best time of day.
+15. IF a timed milestone's start time plus its target minutes ends after the check-in window closes THEN THE SYSTEM SHALL refuse it with a plain sentence and ask for an earlier time.
 
 ## Requirement 3: Milestone types and levels
 
@@ -44,7 +46,7 @@ The foundation engine covers everything from sign-up to the end of the foundatio
 
 1. THE SYSTEM SHALL give every milestone one type: quantity, time, yes-or-no or line count.
 2. WHEN a quantity milestone is logged THE SYSTEM SHALL compute missed at 0, partly below 100% of target, done from 100% to 124%, and did more from 125%.
-3. WHEN a time milestone is logged THE SYSTEM SHALL compute done within 10 minutes of target, partly from 11 to 30 minutes off, and missed beyond 30 minutes.
+3. WHEN a time milestone is logged THE SYSTEM SHALL compute its level from minutes against target with the same bands as quantity, so practice beyond target counts as done or did more, never as missed.
 4. WHEN a yes-or-no milestone is logged THE SYSTEM SHALL compute done or missed, and did more when the user reports two or more.
 5. WHEN a line-count milestone is logged THE SYSTEM SHALL count the lines itself and compute the level against target.
 6. THE SYSTEM SHALL score quantity work proportionally, capped at 1.0, so 6 of 10 pages scores 0.6.
@@ -83,7 +85,7 @@ The foundation engine covers everything from sign-up to the end of the foundatio
 
 1. WHEN intake is submitted before the window ends THE SYSTEM SHALL start the test that day, otherwise the next day.
 2. THE SYSTEM SHALL run the test for 21 days with the locked milestones.
-3. THE SYSTEM SHALL show the day number, the daily progress ring and the 21-day path on the Today screen.
+3. THE SYSTEM SHALL show the day number, the daily arch progress and the 21-day path on the Today screen.
 4. WHEN day 21 closes THE SYSTEM SHALL produce the assessment.
 5. WHILE the test runs THE SYSTEM SHALL never lower targets or offer smaller versions, so the test measures the real gap.
 
@@ -170,6 +172,7 @@ The foundation engine covers everything from sign-up to the end of the foundatio
 2. WHEN the window opens THE SYSTEM SHALL lock that day's predictions.
 3. WHERE reminders are on THE SYSTEM SHALL send one reminder at each planned time.
 4. THE SYSTEM SHALL compute the calibration score as the share of yes predictions that ended done or did more, per milestone and overall.
+5. WHERE a milestone is timed THE SYSTEM SHALL pre-fill its planned time from the start time chosen at intake and let the user change it for that day only.
 
 ## Requirement 14: Focus timer
 
@@ -180,6 +183,9 @@ The foundation engine covers everything from sign-up to the end of the foundatio
 1. WHERE a milestone is timed practice THE SYSTEM SHALL offer an in-app focus timer.
 2. WHILE the app is hidden or the screen is locked THE SYSTEM SHALL pause the timer and count the pause.
 3. WHEN a session ends THE SYSTEM SHALL save its start, end and active minutes on the server and use them as the entry's amount and proof.
+4. WHERE a timed milestone has a planned time THE SYSTEM SHALL let the timer start from 15 minutes before that time until the check-in window closes, even before the window opens, and refuse an earlier start.
+5. WHEN the check-in window is open THE SYSTEM SHALL pre-fill a timed milestone's check-in with the server's total active minutes from that day's sessions, mark it verified, and save it in one tap.
+6. THE SYSTEM SHALL keep logging inside the check-in window as in Requirement 5. Only the practice itself moves to the planned time.
 
 ## Requirement 15: Trust marks
 
@@ -215,14 +221,13 @@ The foundation engine covers everything from sign-up to the end of the foundatio
 
 ## Requirement 18: Themes
 
-**User story:** As a user, I want to choose how PERSONA looks, so that it feels like mine at any hour.
+**User story:** As a user, I want one calm, focused look, so that PERSONA feels the same at any hour.
 
 #### Acceptance criteria
 
-1. THE SYSTEM SHALL offer the Premium, Calm and Mirror themes, each in light and dark mode.
-2. THE SYSTEM SHALL follow the phone's light or dark setting until the user picks a mode.
-3. WHEN the user changes theme or mode THE SYSTEM SHALL save it on the device and on their account.
-4. THE SYSTEM SHALL apply the saved theme before the first screen is drawn.
+1. THE SYSTEM SHALL use one dark theme that matches the screens in `docs/PERSONA_UI_Screens`.
+2. THE SYSTEM SHALL keep every colour, radius and shadow in design tokens, so a light mode can be added later without changing components.
+3. THE SYSTEM SHALL apply the theme before the first screen is drawn.
 
 ## Requirement 19: Reliable sync at scale
 

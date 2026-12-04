@@ -29,13 +29,13 @@ export default async function youView(el) {
       </div>
 
       <div style="margin-bottom:var(--space-6);">
-        <div class="toggle-row">
+        ${state.push_available ? `<div class="toggle-row">
           <label class="toggle-label">Push reminders</label>
           <label class="toggle">
             <input type="checkbox" id="push-toggle" ${state.push_enabled ? 'checked' : ''} />
             <span class="toggle-track"></span>
           </label>
-        </div>
+        </div>` : ''}
 
         ${showInstall ? `
           <div style="height:1px;background:var(--line);margin:var(--space-2) 0;"></div>

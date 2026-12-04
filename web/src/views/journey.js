@@ -50,7 +50,7 @@ export default async function journeyView(el) {
         <div class="card" style="padding:var(--space-4);">
           <div style="font-size:var(--size-sm);color:var(--muted);margin-bottom:var(--space-1);">This quarter</div>
           <div style="font-size:var(--size-2xl);font-weight:var(--weight-bold);">${qrtPct}%</div>
-          <div style="font-size:var(--size-xs);color:var(--muted);">of your word kept</div>
+          <div style="font-size:var(--size-xs);color:var(--muted);">of your promises kept</div>
         </div>
       </div>
 
@@ -86,16 +86,20 @@ function _stageRow(s, i, curStage, isLast) {
 
 function _milestoneProjectCard(phase, stats) {
   if (!phase?.goal) return '';
-  const pct = stats?.score_avg ? Math.round(stats.score_avg * 100) : 0;
+  /* use days_closed/length ratio, not score_avg which duplicates "This quarter" */
+  const length = phase.length_days;
+  const closed = stats?.days_closed ?? 0;
+  const hasProgress = length && closed > 0;
+  const pct = hasProgress ? Math.min(100, Math.round((closed / length) * 100)) : null;
   return `<div class="card" style="padding:var(--space-4);">
     <div style="display:flex;justify-content:space-between;margin-bottom:var(--space-2);">
       <span style="font-size:var(--size-sm);font-weight:var(--weight-semibold);">Milestone project</span>
-      <span style="font-size:var(--size-sm);color:var(--accent);">${pct}%</span>
+      ${pct !== null ? `<span style="font-size:var(--size-sm);color:var(--accent);">${pct}%</span>` : ''}
     </div>
     <p style="font-size:var(--size-sm);color:var(--muted);margin-bottom:var(--space-3);">${phase.goal}</p>
-    <div style="height:4px;background:var(--track);border-radius:2px;overflow:hidden;">
+    ${pct !== null ? `<div style="height:4px;background:var(--track);border-radius:2px;overflow:hidden;">
       <div style="height:100%;background:var(--progress);border-radius:2px;width:${pct}%;"></div>
-    </div>
+    </div>` : ''}
   </div>`;
 }
 
@@ -104,9 +108,10 @@ function _daysKeptThisWeek(state) {
   const now = new Date();
   const weekStart = new Date(now);
   weekStart.setDate(now.getDate() - now.getDay());
+  weekStart.setHours(0, 0, 0, 0);
   return days.filter(d => {
     const dt = new Date(d.day + 'T12:00:00');
-    return dt >= weekStart && (d.verdict === 'complete' || d.verdict === 'exceeded' || d.verdict === 'partial');
+    return dt >= weekStart && dt <= now && (d.verdict === 'complete' || d.verdict === 'exceeded' || d.verdict === 'partial');
   }).length;
 }
 

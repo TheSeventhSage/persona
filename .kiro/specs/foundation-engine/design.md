@@ -42,7 +42,7 @@ Phone (PWA)                                   Server (PHP)                      
 | `handlers/*` | Auth, intake, intention, checkin, focus, day, assessment, theme, push, history, demo |
 | `web/src/api.js` | Fetch wrapper, token, `ETag` handling, outbox with `client_id`, IndexedDB cache |
 | `web/src/timer.js` | Focus timer, pauses on `visibilitychange`, posts the session when done |
-| `web/src/theme.js` | Applies `data-theme` and `data-mode`, saves the choice |
+| `web/src/theme.js` | Applies the single dark theme before first paint |
 | `web/src/sw.js` | Precache shell, cache catalogue JSON, `push` and `notificationclick` |
 
 ## Data model
@@ -53,7 +53,7 @@ Phone (PWA)                                   Server (PHP)                      
 | `sessions` | user_id, token_hash, expires_at |
 | `intake` | user_id, areas JSON, claims JSON, triggers JSON, locked_at |
 | `if_then_plans` | user_id, trigger, plan |
-| `milestones` | user_id, phase_id, catalog_key or null, title, area, type, target, unit, proof_type, detail_fields JSON, is_minimum, sort |
+| `milestones` | user_id, phase_id, catalog_key or null, title, area, type, target, unit, proof_type, detail_fields JSON, min_target, min_unit, planned_time (timed milestones), is_minimum, sort |
 | `phases` | user_id, type, start_date, length_days, profile, exit_rule JSON, status |
 | `phase_stats` | phase_id, days_closed, score_sum, per-milestone sums JSON, trust counts JSON, excuse counts JSON, predictions_yes, predictions_yes_kept |
 | `predictions` | user_id, day, milestone_id, prediction, planned_time, locked_at |
@@ -73,7 +73,7 @@ Indexes as listed in `steering/architecture.md`.
 
 ## Key rules
 
-**Levels.** Quantity: `ratio = amount / target`. Missed at 0, partly below 1, done from 1 to 1.24, did more from 1.25. Score `min(ratio, 1)`. Time: minutes off target, done up to 10, partly 11 to 30, missed above 30, scored 1, 0.5 and 0. Yes-or-no: done 1, missed 0, did more at 2 or more. Line count: lines in proof against target.
+**Levels.** Quantity: `ratio = amount / target`. Missed at 0, partly below 1, done from 1 to 1.24, did more from 1.25. Score `min(ratio, 1)`. Time: `ratio = minutes / target`, with the same bands and score as quantity. Yes-or-no: done 1, missed 0, did more at 2 or more. Line count: lines in proof against target.
 
 **Proof quality and trust.** Specific proof multiplies the score by 1, vague by 0.5, and contradicted by 0 until the user explains it, after which it counts as vague. Trust is verified for app-sourced proof (a focus session), self-reported for specific typed proof, and flagged for vague or contradicted proof.
 
@@ -82,6 +82,8 @@ Indexes as listed in `steering/architecture.md`.
 **Day verdict.** The average of milestone scores. Exceeded when every milestone is fully done with specific or verified proof and one is did more. Complete when all are fully done. Partial from 0.45. Weak above 0. Missed at 0. Extra tasks never count.
 
 **Window.** Chosen at intake as a 3-hour block. The suggestion starts from the best time of day and moves 1 hour earlier when "Late nights" is a trigger. Locked for the test.
+
+**Timed milestones.** Intake asks a start time for each timed milestone, stored in `milestones.planned_time`. It must let the session end before the window closes. The morning promise pre-fills it into `predictions.planned_time`, where the user may change it for the day. `focus-start` accepts a session from 15 minutes before the planned time until window close. At check-in, the server totals that day's `focus_sessions` active minutes as the amount and marks the entry verified. Existing databases add the column with `database/migrations/001_milestone_planned_time.sql`.
 
 **Growth profile.** As in Requirement 7, checked in this order: struggling, consistently growing, then unstable.
 

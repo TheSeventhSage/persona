@@ -57,7 +57,7 @@ function assessment_build(PDO $db, array $user, array $phase): array
     $consistency = $days_closed > 0 ? count($good_days) / $days_closed : 0.0;
 
     // Per-milestone said vs did
-    $per_m = $stats ? (json_decode($stats['per_milestone'], true) ?? []) : [];
+    $per_m = $stats ? (json_decode($stats['per_milestone'] ?? '{}', true) ?? []) : [];
     $intake = $db->prepare('SELECT * FROM intake WHERE user_id=?');
     $intake->execute([$uid]);
     $intake_row = $intake->fetch();
@@ -92,7 +92,7 @@ function assessment_build(PDO $db, array $user, array $phase): array
     $cal_score = $cal_yes > 0 ? round($cal_kept / $cal_yes, 3) : null;
 
     // Trust share
-    $trust = $stats ? json_decode($stats['trust_counts'], true) : [];
+    $trust = $stats ? (json_decode($stats['trust_counts'] ?? '{}', true) ?? []) : [];
     $trust_total = max(1, array_sum($trust ?? []));
     $trust_share = [
         'verified' => isset($trust['verified']) ? round($trust['verified'] / $trust_total, 3) : 0.0,
